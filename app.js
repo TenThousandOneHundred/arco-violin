@@ -80,6 +80,8 @@ function mergeLibrary() {
       ...c,
       collection: "rcm",
       syllabusTitle: c.title,
+      syllabusComposer: c.composer,
+      syllabusCollection: c.collection,
       syllabusEdition: c.edition,
       sourcePage: c.sourcePage,
       ...source,
@@ -134,26 +136,32 @@ function renderLibrary() {
   $("library-title").textContent = mine ? "My scores" : "Repertoire";
   $("library-description").textContent = mine
     ? "Your imported violin parts, saved on this device."
-    : "Explore famous songs and RCM violin repertoire from Level 1 through Performer ARCT.";
+    : "Browse the Level 1–Performer ARCT violin syllabus. Choose “Ready to play” to start a piece with a built-in score.";
   $("mine-import").hidden = !mine;
   $("group").hidden = mine;
-  $("level").hidden = mine;
+  const showRcmFilters = !mine && $("group").value !== "famous";
+  $("level").hidden = !showRcmFilters;
+  $("composer-filter").hidden = !showRcmFilters;
   $("ready").parentElement.hidden = mine;
   $("catalog-source").hidden = mine;
-  const q = fold($("query").value).trim().split(/\s+/).filter(Boolean);
+  const q = fold($("query").value).replace(/\bkabelevsky\b/g, "kabalevsky")
+    .trim().split(/\s+/).filter(Boolean);
   const source = mine ? personal.map((p) => ({ ...p, ready: true })) : library;
-  const found = source.filter((p) => {
+  const matches = source.filter((p) => {
     if (
       !mine &&
       (($("group").value && p.collection !== $("group").value) ||
-        ($("level").value && p.level !== $("level").value) ||
-        ($("ready").checked && !p.ready))
+        (showRcmFilters && $("level").value && p.level !== $("level").value) ||
+        (showRcmFilters && $("composer-filter").value && p.syllabusComposer !== $("composer-filter").value))
     )
       return false;
     const s = fold(
       [
         p.title,
         p.syllabusTitle,
+        p.syllabusComposer,
+        p.syllabusCollection,
+        p.syllabusEdition,
         p.composer,
         p.movement,
         p.edition,
@@ -163,12 +171,16 @@ function renderLibrary() {
     );
     return q.every((t) => s.includes(t));
   });
+  const playable = matches.filter((p) => p.ready);
+  const readyOnly = !mine && $("ready").checked;
+  const found = readyOnly ? playable : matches;
   const size = 24;
   page = Math.max(0, Math.min(page, Math.ceil(found.length / size) - 1));
   $("list-count").textContent =
     found.length.toLocaleString() +
     " " +
-    (found.length === 1 ? "score" : "scores");
+    (found.length === 1 ? "selection" : "selections") +
+    (mine || readyOnly ? "" : " · " + playable.length.toLocaleString() + " ready to play");
   $("list-page").textContent = found.length
     ? "Showing " +
       (page * size + 1) +
@@ -190,12 +202,20 @@ function renderLibrary() {
           item.composer,
           formatCollection(item),
           item.list ? "List " + item.list : "",
+          item.syllabusCollection,
           item.movement,
         ]
           .filter(Boolean)
           .join(" · "),
       ),
     );
+    if (!item.ready && item.publisherUrl) {
+      const link = make("a", item.publisherLabel || "Publisher’s edition");
+      link.href = item.publisherUrl;
+      link.target = "_blank";
+      link.rel = "noreferrer";
+      body.append(link);
+    }
     row.dataset.scoreId = item.id;
     const b = make(
       "button",
@@ -217,16 +237,24 @@ function renderLibrary() {
         mine && !personal.length
           ? storageError ||
               "Import your first MusicXML score to practice it here."
-          : "No scores match these filters.",
+          : matches.length ? "These selections need a personal score for graded practice." : "No scores match these filters.",
         "feedback-empty",
       ),
     );
+  if (readyOnly && !found.length && matches.length) {
+    const show = make("button", "Show all " + matches.length + (matches.length === 1 ? " selection" : " selections"), "outline");
+    show.onclick = () => {
+      $("ready").checked = false;
+      renderLibrary();
+    };
+    list.append(show);
+  }
   icons(list);
   $("previous").disabled = !page;
   $("next").disabled = (page + 1) * size >= found.length;
   document.querySelector(".pager").hidden = found.length <= size;
 }
-for (const key of ["query", "group", "level", "ready"])
+for (const key of ["query", "group", "level", "composer-filter", "ready"])
   $(key).addEventListener("input", () => {
     page = 0;
     renderLibrary();
@@ -700,6 +728,13 @@ async function init() {
         return [];
       }),
     ]);
+    const composers = [...new Set(catalog.map((piece) => piece.composer).filter(Boolean))];
+    composers.sort((a, b) => a.localeCompare(b));
+    for (const composer of composers) $("composer-filter").add(option(composer, composer));
+    const params = new URLSearchParams(location.search);
+    const composer = params.get("composer");
+    if (composers.includes(composer)) $("composer-filter").value = composer;
+    $("query").value = params.get("q") || "";
     mergeLibrary();
     navigate();
     const initial =

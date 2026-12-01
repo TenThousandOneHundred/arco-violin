@@ -248,7 +248,8 @@
   "movement": "",
   "sourcePage": 15,
   "collection": "20 Pieces for Violin and Piano, op. 80",
-  "edition": "20 Pieces for Violin and Piano, op. 80 SCH · A Song (no. 6)"
+  "edition": "20 Pieces for Violin and Piano, op. 80 SCH · A Song (no. 6)",
+  "publisherUrl": "https://www.wisemusicclassical.com/work/37566/Twenty-Pieces--Dmitri-Kabalevsky/"
  },
  {
   "id": "rcm-1-a-25",
@@ -668,7 +669,8 @@
   "movement": "",
   "sourcePage": 17,
   "collection": "20 Pieces for Violin and Piano, op. 80",
-  "edition": "20 Pieces for Violin and Piano, op. 80 SCH · Dance Song (no. 10)"
+  "edition": "20 Pieces for Violin and Piano, op. 80 SCH · Dance Song (no. 10)",
+  "publisherUrl": "https://www.wisemusicclassical.com/work/37566/Twenty-Pieces--Dmitri-Kabalevsky/"
  },
  {
   "id": "rcm-1-b-32",
@@ -679,7 +681,8 @@
   "movement": "",
   "sourcePage": 17,
   "collection": "20 Pieces for Violin and Piano, op. 80",
-  "edition": "20 Pieces for Violin and Piano, op. 80 SCH · Games (no. 3)"
+  "edition": "20 Pieces for Violin and Piano, op. 80 SCH · Games (no. 3)",
+  "publisherUrl": "https://www.wisemusicclassical.com/work/37566/Twenty-Pieces--Dmitri-Kabalevsky/"
  },
  {
   "id": "rcm-1-b-33",
@@ -690,7 +693,8 @@
   "movement": "",
   "sourcePage": 17,
   "collection": "20 Pieces for Violin and Piano, op. 80",
-  "edition": "20 Pieces for Violin and Piano, op. 80 SCH · March (no. 5)"
+  "edition": "20 Pieces for Violin and Piano, op. 80 SCH · March (no. 5)",
+  "publisherUrl": "https://www.wisemusicclassical.com/work/37566/Twenty-Pieces--Dmitri-Kabalevsky/"
  },
  {
   "id": "rcm-1-b-34",
@@ -1145,7 +1149,9 @@
   "movement": "",
   "sourcePage": 22,
   "collection": "20 Pieces for Violin and Piano, op. 80",
-  "edition": "20 Pieces for Violin and Piano, op. 80 SCH · Dreamers (no. 19)"
+  "edition": "20 Pieces for Violin and Piano, op. 80 SCH · Dreamers (no. 19)",
+  "publisherLabel": "View RCM sample score (PDF)",
+  "publisherUrl": "https://rcmusic-kentico-cdn.s3.amazonaws.com/rcm/media/main/about%20us/rcm%20publishing/violin%20series%2C%202021%20edition/violin2021_sampler.pdf#page=6"
  },
  {
   "id": "rcm-2-a-26",
@@ -1156,7 +1162,8 @@
   "movement": "",
   "sourcePage": 22,
   "collection": "20 Pieces for Violin and Piano, op. 80",
-  "edition": "20 Pieces for Violin and Piano, op. 80 SCH · Melody (no. 14)"
+  "edition": "20 Pieces for Violin and Piano, op. 80 SCH · Melody (no. 14)",
+  "publisherUrl": "https://www.wisemusicclassical.com/work/37566/Twenty-Pieces--Dmitri-Kabalevsky/"
  },
  {
   "id": "rcm-2-a-27",
@@ -1555,7 +1562,8 @@
   "movement": "",
   "sourcePage": 23,
   "collection": "20 Pieces for Violin and Piano, op. 80",
-  "edition": "20 Pieces for Violin and Piano, op. 80 SCH · Polka (no. 13)"
+  "edition": "20 Pieces for Violin and Piano, op. 80 SCH · Polka (no. 13)",
+  "publisherUrl": "https://www.wisemusicclassical.com/work/37566/Twenty-Pieces--Dmitri-Kabalevsky/"
  },
  {
   "id": "rcm-2-b-28",
@@ -1566,7 +1574,8 @@
   "movement": "",
   "sourcePage": 23,
   "collection": "20 Pieces for Violin and Piano, op. 80",
-  "edition": "20 Pieces for Violin and Piano, op. 80 SCH · Skipping and Hopping (no. 8)"
+  "edition": "20 Pieces for Violin and Piano, op. 80 SCH · Skipping and Hopping (no. 8)",
+  "publisherUrl": "https://www.wisemusicclassical.com/work/37566/Twenty-Pieces--Dmitri-Kabalevsky/"
  },
  {
   "id": "rcm-2-b-29",
@@ -2330,7 +2339,8 @@
   "movement": "",
   "sourcePage": 29,
   "collection": "20 Pieces for Violin and Piano, op. 80",
-  "edition": "20 Pieces for Violin and Piano, op. 80 SCH · On Holiday (no. 15)"
+  "edition": "20 Pieces for Violin and Piano, op. 80 SCH · On Holiday (no. 15)",
+  "publisherUrl": "https://www.wisemusicclassical.com/work/37566/Twenty-Pieces--Dmitri-Kabalevsky/"
  },
  {
   "id": "rcm-3-c-20",
@@ -3051,7 +3061,8 @@
   "movement": "",
   "sourcePage": 35,
   "collection": "20 Pieces for Violin and Piano, op. 80",
-  "edition": "20 Pieces for Violin and Piano, op. 80 SCH · Ping Pong (no. 18)"
+  "edition": "20 Pieces for Violin and Piano, op. 80 SCH · Ping Pong (no. 18)",
+  "publisherUrl": "https://www.wisemusicclassical.com/work/37566/Twenty-Pieces--Dmitri-Kabalevsky/"
  },
  {
   "id": "rcm-4-c-19",
@@ -3062,7 +3073,8 @@
   "movement": "",
   "sourcePage": 35,
   "collection": "20 Pieces for Violin and Piano, op. 80",
-  "edition": "20 Pieces for Violin and Piano, op. 80 SCH · Summer Song (no. 16)"
+  "edition": "20 Pieces for Violin and Piano, op. 80 SCH · Summer Song (no. 16)",
+  "publisherUrl": "https://www.wisemusicclassical.com/work/37566/Twenty-Pieces--Dmitri-Kabalevsky/"
  },
  {
   "id": "rcm-4-c-20",
@@ -3837,7 +3849,8 @@
   "movement": "",
   "sourcePage": 41,
   "collection": "30 Children’s Pieces, op. 27",
-  "edition": "30 Children’s Pieces, op. 27 · Scherzo (arr. Konstantin Sorokin in Albumstücke PET)"
+  "edition": "30 Children’s Pieces, op. 27 · Scherzo (arr. Konstantin Sorokin in Albumstücke PET)",
+  "publisherUrl": "https://www.schott-music.com/de/albumstuecke-noc617208.html"
  },
  {
   "id": "rcm-5-c-24",
@@ -7799,7 +7812,8 @@
   "title": "Concerto in C Major, op. 48",
   "movement": "1st movement: Allegro molto e con brio and 2nd movement: Andante cantabile",
   "sourcePage": 70,
-  "edition": "Concerto in C Major, op. 48 INT · 1st movement: Allegro molto e con brio and 2nd movement: Andante cantabile"
+  "edition": "Concerto in C Major, op. 48 INT · 1st movement: Allegro molto e con brio and 2nd movement: Andante cantabile",
+  "publisherUrl": "https://www.editionpeterspublications.us/collections/strings/products/kabalevsky-violin-concerto-in-c-major-op-48-peters"
  },
  {
   "id": "rcm-10-a-6",
@@ -7809,7 +7823,8 @@
   "title": "Concerto in C Major, op. 48",
   "movement": "2nd movement: Andante cantabile and 3rd movement: Vivace giocoso",
   "sourcePage": 70,
-  "edition": "Concerto in C Major, op. 48 INT · 2nd movement: Andante cantabile and 3rd movement: Vivace giocoso"
+  "edition": "Concerto in C Major, op. 48 INT · 2nd movement: Andante cantabile and 3rd movement: Vivace giocoso",
+  "publisherUrl": "https://www.editionpeterspublications.us/collections/strings/products/kabalevsky-violin-concerto-in-c-major-op-48-peters"
  },
  {
   "id": "rcm-10-a-7",
@@ -9736,7 +9751,8 @@
   "title": "Rondo, op. 69",
   "movement": "",
   "sourcePage": 80,
-  "edition": "Rondo, op. 69 MAS; SIK"
+  "edition": "Rondo, op. 69 MAS; SIK",
+  "publisherUrl": "https://www.alfred.com/products/rondo-op-69-36-m248691"
  },
  {
   "id": "rcm-arct-c-10",

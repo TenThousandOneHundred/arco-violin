@@ -601,6 +601,7 @@ main {
 }
 .lib-controls {
   display: flex;
+  flex-wrap: wrap;
   gap: 10px;
   align-items: center;
   padding: 16px;
@@ -612,7 +613,16 @@ main {
   display: flex;
   align-items: center;
   gap: 8px;
-  flex: 1;
+  flex: 1 1 16rem;
+}
+.lib-controls #composer-filter {
+  max-width: min(13rem, 100%);
+}
+.score-label a {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 14px;
+  color: var(--green);
 }
 .searchbox input {
   width: 100%;

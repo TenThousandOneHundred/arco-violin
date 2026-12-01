@@ -1406,5 +1406,37 @@
     "licenseUrl": "https://imslp.org/wiki/Violin_Sonata_No.1,_Op.12_No.1_(Beethoven,_Ludwig_van)#For_Cello_and_Piano_(Cellofun.eu)",
     "credit": "Violin register and treble clef restored from the cello transcription. Movement II retains the source edition’s double-stop voicings.",
     "url": "scores/rcm-arct-b-5.musicxml"
+  },
+  {
+    "id": "rcm-7-c-22",
+    "catalogId": "rcm-7-c-22",
+    "title": "Liebesleid",
+    "composer": "Fritz Kreisler",
+    "collection": "rcm",
+    "level": "7",
+    "list": "C",
+    "edition": "Violin practice edition after Cellofun’s literal transcription",
+    "source": "Cellofun.eu · IMSLP 837134",
+    "sourceUrl": "https://imslp.org/wiki/Special:ReverseLookup/837134",
+    "credit": "Cellofun.eu, literal-transcription engraving. Adapted for violin in the original register with reference to the 1910 Schott violin part.",
+    "license": "Public-domain dedication (engraving)",
+    "licenseUrl": "https://imslp.org/wiki/Special:ReverseLookup/837134",
+    "url": "scores/rcm-7-c-22.musicxml"
+  },
+  {
+    "id": "rcm-8-c-18",
+    "catalogId": "rcm-8-c-18",
+    "title": "Liebesfreud",
+    "composer": "Fritz Kreisler",
+    "collection": "rcm",
+    "level": "8",
+    "list": "C",
+    "edition": "Violin practice edition after Cellofun’s literal transcription · repeats written out",
+    "source": "Cellofun.eu · IMSLP 837130",
+    "sourceUrl": "https://imslp.org/wiki/Special:ReverseLookup/837130",
+    "credit": "Cellofun.eu, literal-transcription engraving. Adapted for violin in the original register with reference to the 1910 Schott violin part. Some double stops and grace notes differ from the printed violin part.",
+    "license": "Public-domain dedication (engraving)",
+    "licenseUrl": "https://imslp.org/wiki/Special:ReverseLookup/837130",
+    "url": "scores/rcm-8-c-18.musicxml"
   }
 ]
