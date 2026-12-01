@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#173e33" />
+    <title>Arco — Violin Studio</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%23173e33'/%3E%3Ctext x='9' y='30' fill='white' font-family='Georgia' font-size='31'%3Ea%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="vendor/osmd.js"></script>
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <header class="top">
+      <div class="top-inner">
+        <a href="#studio" class="brand" aria-label="Arco practice room"
+          ><span class="brand-icon"><i data-icon="strings"></i></span>Arco<span
+            class="brand-line"
+          ></span
+          ><small>Violin studio</small></a
+        >
+        <nav aria-label="Studio navigation">
+          <a href="#studio" data-nav="studio"
+            ><i data-icon="stand"></i>Practice room</a
+          ><a href="#library" data-nav="library"
+            ><i data-icon="library"></i>Repertoire</a
+          ><a href="#mine" data-nav="mine"
+            ><i data-icon="folder"></i>My scores</a
+          >
+        </nav>
+        <button class="outline top-import" id="top-import">
+          <i data-icon="upload"></i><span>Import score</span>
+        </button>
+      </div>
+    </header>
+    <main>
+      <div id="studio">
+        <div class="section-heading">
+          <div class="heading-line">
+            <span class="accent-line"></span><span>Practice room</span>
+          </div>
+          <span class="instrument"><i data-icon="violin"></i>Solo violin</span>
+        </div>
+        <section class="hero" aria-labelledby="piece-title">
+          <div class="hero-content">
+            <div class="collection-tag">
+              <i data-icon="disc"></i><span id="collection">Famous songs</span>
+            </div>
+            <h1 id="piece-title">Ode to Joy</h1>
+            <p id="composer">Ludwig van Beethoven</p>
+            <a class="hero-change" href="#library"
+              ><i data-icon="library"></i>Change piece</a
+            >
+          </div>
+        </section>
+        <div class="desk">
+          <section class="panel notation" id="notation-panel">
+            <div class="panel-head">
+              <h2><i data-icon="score"></i>Sheet music</h2>
+              <div class="sheet-meta">
+                <span id="measure-count"></span
+                ><button
+                  id="expand"
+                  class="icon-button"
+                  aria-label="Expand sheet music"
+                  title="Expand sheet music"
+                >
+                  <i data-icon="expand"></i>
+                </button>
+              </div>
+            </div>
+            <div class="paper-scroll" id="paper-scroll">
+              <div class="paper">
+                <div class="paper-credit">
+                  <span>VIOLIN</span><span id="paper-page"></span>
+                </div>
+                <h3 id="paper-title">Ode to Joy</h3>
+                <p id="paper-sub"></p>
+                <div id="sheet"></div>
+              </div>
+            </div>
+            <div class="score-footer">
+              <span class="key"><b class="symbol green">✓</b>On target</span
+              ><span class="key"><b class="symbol amber">♯</b>Pitch</span
+              ><span class="key"><b class="symbol blue">◷</b>Timing</span
+              ><span class="key"><b class="symbol gray">–</b>Missed</span>
+            </div>
+          </section>
+          <aside class="panel controls">
+            <div class="panel-head">
+              <h2><i data-icon="sliders"></i>Practice controls</h2>
+            </div>
+            <div class="control-body">
+              <div class="control-title">
+                <label for="bpm">Tempo</label
+                ><span class="bpm-value"
+                  ><output id="bpm-out">96</output> BPM</span
+                >
+              </div>
+              <input
+                type="range"
+                id="bpm"
+                min="30"
+                max="240"
+                value="96"
+                aria-label="Tempo in beats per minute"
+              />
+              <div class="ticks"><span>30 BPM</span><span>240 BPM</span></div>
+              <hr />
+              <div class="toggle-row">
+                <label for="metro"><i data-icon="metro"></i>Metronome</label
+                ><input type="checkbox" role="switch" id="metro" />
+              </div>
+              <div class="toggle-row">
+                <label for="count"><i data-icon="clock"></i>Count-in</label
+                ><input type="checkbox" role="switch" id="count" checked />
+              </div>
+              <hr />
+              <div class="control-title">
+                <label for="from">Measure range</label
+                ><button id="reset-range" class="text-btn">Reset</button>
+              </div>
+              <div class="ranges">
+                <select id="from" aria-label="First measure"></select
+                ><span>to</span
+                ><select id="to" aria-label="Last measure"></select
+                ><button
+                  id="loop"
+                  aria-label="Loop selected measures"
+                  aria-pressed="false"
+                  title="Loop selected measures"
+                  class="outline loop"
+                >
+                  <i data-icon="repeat"></i>
+                </button>
+              </div>
+              <div class="actions">
+                <button class="primary" id="practice" disabled>
+                  <i data-icon="mic"></i><span>Start practice</span></button
+                ><button class="outline" id="preview" disabled>
+                  <i data-icon="play"></i><span>Hear passage</span>
+                </button>
+              </div>
+              <div class="mic-state" id="mic-state" role="status">
+                <span class="status-dot"></span><span>Microphone off</span>
+              </div>
+              <p class="message" id="audio-message" role="alert"></p>
+            </div>
+          </aside>
+        </div>
+        <section class="panel feedback" id="feedback">
+          <div class="panel-head">
+            <h2><i data-icon="wave"></i>Take feedback</h2>
+            <span id="take-status" class="small-meta">No take yet</span>
+          </div>
+          <div id="take-details">
+            <p class="feedback-empty">
+              Play a take to see your pitch and rhythm accuracy here.
+            </p>
+          </div>
+        </section>
+        <div class="source-note" id="edition"></div>
+      </div>
+      <section id="library" hidden>
+        <div class="section-heading">
+          <div class="heading-line">
+            <span class="accent-line"></span><span>Score library</span>
+          </div>
+        </div>
+        <div class="lib-head">
+          <div>
+            <h1 id="library-title">Repertoire</h1>
+            <p id="library-description"></p>
+          </div>
+          <button id="mine-import" class="primary" hidden>
+            <i data-icon="upload"></i>Import score
+          </button>
+        </div>
+        <div class="lib-controls">
+          <label class="searchbox"
+            ><i data-icon="search"></i
+            ><input
+              id="query"
+              type="search"
+              placeholder="Search title, composer, or movement"
+              aria-label="Search scores" /></label
+          ><select id="group" aria-label="Collection">
+            <option value="">All collections</option>
+            <option value="famous">Famous songs</option>
+            <option value="rcm">RCM repertoire</option></select
+          ><select id="level" aria-label="RCM level">
+            <option value="">All levels</option></select
+          ><label class="ready-filter"
+            ><input type="checkbox" id="ready" checked />Ready to play</label
+          >
+        </div>
+        <div class="list-head">
+          <h2 id="list-count"></h2>
+          <span id="list-page"></span>
+        </div>
+        <div id="score-list"></div>
+        <div class="pager">
+          <button class="outline" id="previous">Previous</button
+          ><button class="outline" id="next">Next</button>
+        </div>
+        <p class="source-note" id="catalog-source">
+          Repertoire listings use the
+          <a
+            href="https://teacherportal.rcmusic.com/Resources/Syllabus-Violin"
+            target="_blank"
+            rel="noreferrer"
+            >RCM Violin Syllabus, 2021 Edition and errata</a
+          >.
+        </p>
+      </section>
+    </main>
+    <dialog id="importer">
+      <form id="import-form">
+        <div class="dialog-head">
+          <h2>Import a score</h2>
+          <button
+            type="button"
+            id="dismiss"
+            class="icon-button"
+            aria-label="Close"
+          >
+            <i data-icon="close"></i>
+          </button>
+        </div>
+        <p id="attach-info">
+          Add violin sheet music to My scores on this device.
+        </p>
+        <label class="file-box"
+          ><i data-icon="upload"></i><strong>Choose a MusicXML file</strong
+          ><span>.musicxml, .xml, or .mxl</span
+          ><input id="file" type="file" accept=".musicxml,.xml,.mxl"
+        /></label>
+        <div id="import-fields" hidden>
+          <label
+            >Score title<input
+              id="import-title"
+              maxlength="220"
+              required /></label
+          ><label>Violin part<select id="part"></select></label>
+        </div>
+        <p class="message" id="import-message" role="status"></p>
+        <button class="primary" id="save-import" type="submit" disabled>
+          Save and open score
+        </button>
+      </form>
+    </dialog>
+  </body>
+</html>
